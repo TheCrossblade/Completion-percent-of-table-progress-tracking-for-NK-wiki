@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h1>Nonograms Katana wiki</h1>
+
+<p id="demo"></p>
+<p id="hello" onclick="percent_completed()">Calculate completion percent</p>
+<table id="tpt-1" data-tpt-id="1" class="table-progress-tracking wikitable sortable jquery-tablesorter">
+
+<thead><tr>
+<th class="table-progress-tracking-header headerSort" data-testid="tpt-column-header" 
+rowspan="1" tabindex="0" role="columnheader button" title="Sort ascending">
+			Built?	</th>
+
+<th class="headerSort" tabindex="0" role="columnheader button" title="Sort ascending">Buildings
+</th>
+<th class="headerSort" tabindex="0" role="columnheader button" title="Sort ascending">Notes
+</th></tr></thead><tbody>
+<tr>
+<td class="table-progress-checkbox-cell" data-sort-value="1">
+	<div class="wds-checkbox checkbox_wrapper">
+<p>		<input type="checkbox" id="checkbox-0-1" data-testid="checkbox-0" data-tpt-row-id="Guild lvl. 2" data-table-id="1">
+		<label for="checkbox-0-1"></label>
+</p>
+	</div>
+</td>
+
+<td><a href="/wiki/Guild" title="Guild">Guild</a> lvl. 2
+</td>
+<td>Increases <a href="/wiki/Quests" title="Quests">daily rewards</a> and allows to build lvl. 2 buildings.
+</td></tr>
+<tr>
+<td class="table-progress-checkbox-cell" data-sort-value="0">
+	<div class="wds-checkbox checkbox_wrapper">
+<p>		<input type="checkbox" id="checkbox-1-1" data-testid="checkbox-1" data-tpt-row-id="Warehouse lvl. 1" data-table-id="1" class="">
+		<label for="checkbox-1-1"></label>
+</p>
+	</div>
+</td>
+
+<td><a href="/wiki/Warehouse" title="Warehouse">Warehouse</a> lvl. 1
+</td>
+<td>Unlocks <a href="/wiki/Bourse" title="Bourse">Bourse</a> - watching ads for Treasure map fragments, Katanas and Coffee beans.
+</td></tr>
+<tr>
+<td class="table-progress-checkbox-cell" data-sort-value="1">
+	<div class="wds-checkbox checkbox_wrapper">
+<p>		<input type="checkbox" id="checkbox-2-1" data-testid="checkbox-2" data-tpt-row-id="Shop lvl. 1" data-table-id="1">
+		<label for="checkbox-2-1"></label>
+</p>
+	</div>
+</td>
+
+<td><a href="/wiki/Shop" title="Shop">Shop</a> lvl. 1
+</td>
+<td>Enables the purchase of <a href="/wiki/Chemicals" title="Chemicals">Chemicals</a> to construct <a href="/wiki/Alchemist%27s_Hut" title="Alchemist's Hut">Alchemist's Hut</a>.
+</td></tr>
+<tr>
+<td class="table-progress-checkbox-cell" data-sort-value="1">
+	<div class="wds-checkbox checkbox_wrapper">
+<p>		<input type="checkbox" id="checkbox-3-1" data-testid="checkbox-3" data-tpt-row-id="Alchemist's Hut lvl. 1" data-table-id="1">
+		<label for="checkbox-3-1"></label>
+</p>
+	</div>
+</td>
+
+<td><a href="/wiki/Gong" title="Gong">Gong</a> lvl. 1
+</td>
+<td>Hall of Fame rewards only with bugles, which are not items and can't be used for upgrading the Territory. This building is required for competing in the Hall of Fame.
+</td></tr></tbody><tfoot></tfoot></table>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  percent_completed();
+});
+function percent_completed() {
+  // Time is only for checking, if the function updates.
+  //const d = new Date();
+  //let time = d.getTime();
+  const tables = document.querySelectorAll('.table-progress-tracking')
+	var selected_boxes = 0;
+	var total_boxes = -1; // Omits the first row.
+	for (let i = 0; i < tables.length; i++) {
+	  for (let row of tables[i].rows) {
+  	  total_boxes += 1;
+  	  for (let cell of row.cells) {
+  	    cell.addEventListener("click", percent_completed);
+        if (cell.getAttribute('data-sort-value') == "1") {
+          selected_boxes += 1;
+        }
+  	  }
+	  }
+	  tables[i].querySelector('th').innerHTML = Math.round(selected_boxes / total_boxes * 100) + '%';
+	  //tables[i].querySelector('th').innerHTML = time-1762094329872;
+  }
+}
+</script>
+
+</body>
+</html>
